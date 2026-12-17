@@ -1,0 +1,19 @@
+{
+  "name": "live2d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Playwright automation tests for SurrealDolls (Admin / Agency portals)",
+  "scripts": {
+    "test:aa000:ui": "playwright test tests/ui/aa000.ui.spec.js",
+    "test:aa000:api": "playwright test tests/api/aa000.api.spec.js",
+    "test:aa000": "playwright test --grep \"AA000\"",
+    "list:aa000": "playwright test --list --grep \"AA000\"",
+    "report": "playwright show-report"
+  },
+  "devDependencies": {
+    "@playwright/test": "~1.49.1",
+    "dotenv": "^16.4.5",
+    "pg": "^8.13.0"
+  }
+}
