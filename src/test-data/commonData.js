@@ -7,6 +7,9 @@ export const timeouts = {
   request: 20000,
   slowResponse: 1500, // độ trễ giả lập để kiểm tra trạng thái loading
   longPoll: 4000,
+  apiMinInterval: 600, // nghỉ tối thiểu giữa 2 request vào endpoint đăng nhập (tránh bị 429 do giới hạn tốc độ)
+  api429Retries: 3, // số lần thử lại khi vẫn nhận 429
+  api429Backoff: 5000, // chờ (ms) khi 429 không có header Retry-After
 };
 
 export const testDomains = { email: 'example.invalid' };

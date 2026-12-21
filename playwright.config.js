@@ -22,6 +22,6 @@ export default defineConfig({
   },
   projects: [
     { name: 'ui', testMatch: /tests\/ui\/.*\.spec\.js/, use: { ...devices['Desktop Chrome'] } },
-    { name: 'api', testMatch: /tests\/api\/.*\.spec\.js/ },
+    { name: 'api', testMatch: /tests\/api\/.*\.spec\.js/, retries: 0, timeout: 120000 }, // retry làm gửi lại hàng loạt login -> dễ bị 429
   ],
 });
