@@ -27,6 +27,7 @@ export const aa000Data = {
 
   // [Pending Live Verification] selector suy luận từ spec, cần đối chiếu DOM thực tế trên Dev-Admin
   selectors: {
+    cardTitle: '[data-slot="card-title"]', // tiêu đề form; tránh getByText('ログイン') trùng với nút submit
     errorBanner: '[role="alert"], .alert, .error-message, .toast-error',
     fieldGroup: '.form-group, .field, [class*="form-item"], [class*="field"]',
     fieldError: '.error, .error-text, .invalid-feedback, [class*="error"]',

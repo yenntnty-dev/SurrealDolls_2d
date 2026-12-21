@@ -9,6 +9,7 @@ export class AA000Page {
     // Static locators: tham chiếu 100% qua biến tập trung
     this.emailInput = page.getByPlaceholder(placeholders.emailOrId);
     this.passwordInput = page.getByPlaceholder(placeholders.password);
+    this.title = page.locator(selectors.cardTitle);
     this.loginButton = page.getByRole('button', { name: labels.loginButton, exact: true });
     this.forgotPasswordLink = page.getByText(labels.forgotPassword, { exact: true });
     this.errorBanner = page.locator(selectors.errorBanner);

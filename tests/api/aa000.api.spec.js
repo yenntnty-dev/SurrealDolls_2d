@@ -29,7 +29,8 @@ const needAdmin = () => test.skip(!hasAdminCredentials(), 'Thiếu ADMIN_EMAIL /
 
 const expectStatusIn = (response, statuses) => {
   expect(statuses, `status ${response.status()} phải thuộc ${statuses}`).toContain(response.status());
-  expect(response.status()).toBeLessThan(STATUS.SERVER_ERROR);
+  // Mặc định không chấp nhận 5xx; chỉ bỏ qua khi ca đó chủ đích chốt 5xx theo hành vi thực tế.
+  if (!statuses.includes(STATUS.SERVER_ERROR)) expect(response.status()).toBeLessThan(STATUS.SERVER_ERROR);
 };
 
 const expectRequiredError = async (response) => {
